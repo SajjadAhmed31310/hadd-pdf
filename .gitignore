@@ -1,0 +1,8 @@
+node_modules/
+_site/
+coverage/
+.DS_Store
+*.tgz
+*.log
+.env
+local-data/

@@ -1,0 +1,34 @@
+{
+  "name": "@sajjadahmed31310/hadd-pdf",
+  "version": "1.0.0",
+  "description": "Prepare scanned PDFs for an upload limit. Measure actual bytes, split by page or compress locally with a quality preview.",
+  "license": "MIT",
+  "type": "module",
+  "repository": "github:SajjadAhmed31310/hadd-pdf",
+  "homepage": "https://sajjadahmed31310.github.io/hadd-pdf/",
+  "keywords": [
+    "pdf",
+    "pdf-compression",
+    "pdf-tools",
+    "offline",
+    "browser",
+    "javascript",
+    "arabic"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node scripts/build.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "esbuild": "0.28.2"
+  }
+}

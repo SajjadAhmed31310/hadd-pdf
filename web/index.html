@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fit a PDF under an upload limit">
+<meta name="referrer" content="no-referrer">
+<title>Hadd · Fit a PDF under an upload limit</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2044%2044%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%23a33c1e%22%2F%3E%3Cpath%20d%3D%22M13%208h12l7%207v20H13z%22%20stroke%3D%22white%22%20stroke-width%3D%222.6%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M8%2022h28%22%20stroke%3D%22%23ffd28a%22%20stroke-width%3D%224%22%20stroke-dasharray%3D%225%203%22%2F%3E%3C%2Fsvg%3E">
+<style>/*CSS*/</style>
+</head>
+<body><nav class="wrap">
+<div class="brand" dir="ltr"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><rect width="44" height="44" rx="12" fill="#a33c1e"/><path d="M13 8h12l7 7v20H13z" stroke="white" stroke-width="2.6" fill="none"/><path d="M8 22h28" stroke="#ffd28a" stroke-width="4" stroke-dasharray="5 3"/></svg>Hadd <span lang="ar">حدّ</span></div>
+<div class="tools"><button id="language">العربية</button><a href="https://github.com/SajjadAhmed31310/hadd-pdf" target="_blank" rel="noopener" dir="ltr">GitHub ↗</a></div>
+</nav><main class="wrap">
+<div class="intro">
+<div class="eyebrow" data-ar="معالجة محلية · دون رفع الملفات">Local processing · No uploads</div>
+<h1 data-ar="حجم أصغر، ضمن الحدّ">Fit your upload limit.</h1>
+<p class="lead" data-ar="قسّم المستند دون تحويل النص إلى صور، أو اضغط النسخة الممسوحة في ملف واحد. نقيس كل ملف بالبايت.">Split without rasterizing text, or fit a scan into one PDF. Every output is measured in bytes.</p></div>
+<div class="grid">
+<section class="settings card">
+<div id="drop"><div class="sheet" aria-hidden="true">PDF</div>
+<h2 id="filename" data-ar="اسحب ملف PDF هنا">Drop one PDF here</h2>
+<div class="tools"><button id="pick" class="primary" data-ar="اختيار ملف">Choose file</button><button id="demo" data-ar="جرّب مثالاً">Try example</button></div>
+<input type="file" id="file" accept="application/pdf,.pdf" hidden>
+<div class="note" id="sourceInfo"></div></div>
+<fieldset><legend data-ar="الحد لكل ملف">Limit per file</legend>
+<div class="sizes"><input type="number" id="limit" min="0.000001" step="any" value="2" aria-label="Limit / الحد">
+<select id="unit" aria-label="Unit / الوحدة"><option>MB</option><option>KB</option><option>MiB</option><option>KiB</option><option>B</option></select>
+</div><p id="bytes" class="note"></p></fieldset>
+<fieldset><legend data-ar="طريقة التجهيز">Output method</legend>
+<label class="mode"><input type="radio" name="method" id="split" checked><span><b data-ar="تقسيم حسب الصفحات">Split by page</b><small data-ar="عدة ملفات مع الحفاظ على النص القابل للبحث">Multiple files, keep searchable text</small></span></label>
+<label class="mode"><input type="radio" name="method" id="scan"><span><b data-ar="ضغط إلى ملف واحد">Compress to one file</b><small data-ar="للنسخ الممسوحة فقط. يحوّل الصفحات إلى صور">Scans only. Converts pages to images</small></span></label></fieldset>
+<div id="scanOpts" hidden><label class="check"><input type="checkbox" id="gray"><span data-ar="تدرج رمادي">Use grayscale</span></label>
+<label class="check"><input type="checkbox" id="confirm"><span data-ar="أفهم أن النسخة المصوّرة تفقد البحث وتحديد النص وخصائص الإتاحة.">I understand rasterization removes selectable text, search and accessibility data.</span></label></div>
+<button id="run" class="primary" disabled data-ar="تجهيز الملفات">Prepare files</button>
+<button id="cancel" hidden data-ar="إلغاء المعالجة">Cancel</button>
+</section>
+<div class="right">
+<section class="results card">
+<div class="line"><h2 data-ar="النتيجة">Output</h2><span id="badge" class="pill"></span></div>
+<p id="status" role="status"></p>
+<div id="message" role="alert" hidden></div>
+<progress id="progress" max="100" value="0" hidden></progress>
+<div id="parts"></div>
+<div id="downloads" class="tools" hidden><button id="zip" data-ar="تنزيل الكل ZIP">Download ZIP</button><button id="report" data-ar="تقرير الأحجام">Size report</button></div>
+</section>
+<section class="card viewer"><div class="line"><h2 data-ar="معاينة الصفحة">Page preview</h2>
+<div class="tools"><button id="prev" disabled data-ar="السابق">Prev</button><span id="pageLabel" dir="ltr">–</span><button id="next" disabled data-ar="التالي">Next</button></div></div>
+<div class="canvases" id="views"><div id="empty"><span class="stack"></span><p data-ar="اختر ملفاً أو جرّب المثال لمعاينة الصفحات.">Choose a file or try the example to preview pages.</p></div></div>
+<p class="note" data-ar="اضغط على المعاينة لتكبيرها. افحص وضوح الصفحات وعددها قبل الاستخدام.">Click a preview to enlarge it. Verify legibility and page count before use.</p></section>
+</div></div>
+<details class="card help"><summary data-ar="القيود والملفات المدعومة">Limits and supported files</summary>
+<p data-ar="حتى 50 ميغابايت. حد الضغط 60 صفحة. استخدم مستندات عادية فقط. نرفض الملفات المشفرة والنماذج والتعليقات والمرفقات المعروفة. قد تفقد النسخ الجديدة الفهارس والبيانات الوصفية. احتفظ بالأصل.">Up to 50 MB. Compression is limited to 60 pages. Plain PDFs only. Encrypted documents, detected forms, annotations and attachments are rejected. Rebuilt files may lose bookmarks and metadata. Keep your original.</p></details>
+</main>
+<footer class="wrap foot">
+<span dir="ltr">Hadd 1.0 · MIT</span>
+<a id="offline" href="./index.html" download="hadd-pdf.html" data-ar="تنزيل نسخة بلا إنترنت">Download offline copy</a>
+<a href="https://github.com/SajjadAhmed31310/hadd-pdf/issues" target="_blank" rel="noopener" data-ar="الإبلاغ عن مشكلة">Report an issue</a>
+<details><summary data-ar="التراخيص">Licenses</summary><pre dir="ltr"><!--LICENSES--></pre></details>
+</footer><script type="module">/*SCRIPT*/</script></body></html>
